@@ -189,10 +189,13 @@ test('clean routes support direct loads and browser history without hashes', asy
   await expect(page.getByRole('heading', { name: 'Visit, Worship & Grow With Us' })).toBeVisible();
 });
 
-test('homepage uses a real YouTube player for the featured message', async ({ page }) => {
+test('homepage uses a click-to-load YouTube player for the featured message', async ({ page }) => {
   await mockApi(page);
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const player = page.locator('#latest-sermon-section iframe');
+  const section = page.locator('#latest-sermon-section');
+  await expect(section.locator('iframe')).toHaveCount(0);
+  await section.getByRole('button', { name: /Play sermon/i }).click();
+  const player = section.locator('iframe');
   await expect(player).toBeVisible();
   await expect(player).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/FUAhAuUbDz4/);
   await expect(player).toHaveAttribute('allowfullscreen', '');
@@ -224,7 +227,9 @@ test('Sunday service topic and YouTube player come from admin-managed video data
   );
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#latest-sermon-section iframe')).toHaveAttribute(
+  const section = page.locator('#latest-sermon-section');
+  await section.getByRole('button', { name: /Play sermon: Sunday Service/i }).click();
+  await expect(section.locator('iframe')).toHaveAttribute(
     'src',
     /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/,
   );

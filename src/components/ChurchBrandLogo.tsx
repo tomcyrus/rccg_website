@@ -41,8 +41,8 @@ export const ChurchBrandLogo: React.FC<ChurchBrandLogoProps> = ({
         <img
           src={rccgLogoImg}
           alt="The Redeemed Christian Church of God Emblem"
-          width={256}
-          height={256}
+          width={128}
+          height={128}
           loading="lazy"
           decoding="async"
           className="w-8 h-8 xs:w-9 xs:h-9 sm:w-11 sm:h-11 rounded-full object-cover"
