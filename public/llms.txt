@@ -1,0 +1,30 @@
+# RCCG Kingdom First Assembly
+
+> A Christ-centered, Kingdom-minded parish of The Redeemed Christian Church of God (RCCG) in Roselle, New Jersey. Putting God's Kingdom First. Becoming Like Christ Everywhere.
+
+## Worship Schedule & Location
+
+- **Temporary Worship Location:** Sphinx Banquet Center, 121 E 2nd Ave, Roselle, NJ 07203, USA
+- **Sunday Worship Service:** Every Sunday, 9:00 AM – 11:30 AM (EST/EDT)
+- **Wednesday Bible Study (Digging Deep):** Every Wednesday, 7:00 PM – 8:30 PM (EST/EDT)
+- **Phone:** (862) 205-5958 (`+18622055958`)
+- **Email:** rccgkfa@gmail.com
+- **YouTube:** https://www.youtube.com/@RCCGKFA
+- **Parent Organization:** https://www.rccg.org
+
+## Public Pages
+
+- [Home](https://www.rccgkfa.org/): Overview, worship times, temporary location, featured online message, and community mission.
+- [About Us](https://www.rccgkfa.org/about): Genesis, vision, mission, core values, and statement of faith.
+- [Visit & Connect](https://www.rccgkfa.org/connect): Plan a visit, submit a prayer request, join Bible study, or explore serving opportunities.
+- [Contact Us](https://www.rccgkfa.org/contact): Directions, phone, email, and ministry inquiry form.
+- [Sermons & Video Library](https://www.rccgkfa.org/sermons): Watch Sunday celebration services, Bible studies, and worship sessions.
+- [Events & Calendar](https://www.rccgkfa.org/events): Weekly services, monthly evangelism outreach, and special gatherings.
+- [E-Books & Spiritual Library](https://www.rccgkfa.org/ebooks): Study guides, devotionals, and Christian reading resources.
+- [Church Life & Photo Gallery](https://www.rccgkfa.org/gallery): Photo highlights of worship, outreach, prayer, and fellowship.
+
+## Optional Resources
+
+- [XML Sitemap](https://www.rccgkfa.org/sitemap.xml)
+- [Robots Policy](https://www.rccgkfa.org/robots.txt)
+- [Agentic Resource Discovery Manifest](https://www.rccgkfa.org/.well-known/ard.json)

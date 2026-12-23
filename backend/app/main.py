@@ -68,6 +68,7 @@ async def request_guards(request: Request, call_next):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    response.headers['Cross-Origin-Opener-Policy'] = 'same-origin'
     response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=(), payment=()'
     if request.url.path == '/admin' or request.url.path.startswith('/admin/'):
         response.headers['X-Robots-Tag'] = 'noindex, nofollow'

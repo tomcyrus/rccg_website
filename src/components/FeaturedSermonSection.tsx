@@ -58,7 +58,7 @@ export const FeaturedSermonSection: React.FC<FeaturedSermonSectionProps> = ({
                 />
               )}
               <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" aria-hidden="true" />
-              <span className="relative z-10 flex h-16 w-20 items-center justify-center rounded-2xl bg-[#ed1234] text-white shadow-2xl transition duration-200 group-hover:scale-110 group-hover:bg-[#cf0d2a] sm:h-20 sm:w-24">
+              <span className="relative z-10 flex h-16 w-20 items-center justify-center rounded-2xl bg-[#c80e2c] text-white shadow-2xl transition duration-200 group-hover:scale-110 group-hover:bg-[#a50b24] sm:h-20 sm:w-24">
                 <Play className="ml-1 h-8 w-8 fill-white sm:h-10 sm:w-10" aria-hidden="true" />
               </span>
             </button>
@@ -66,7 +66,7 @@ export const FeaturedSermonSection: React.FC<FeaturedSermonSectionProps> = ({
         </div>
 
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#b37d00]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#8c6200]">
             Watch &amp; Be Blessed
           </p>
           <h2 className="mt-1 [font-family:Georgia,serif] text-4xl font-black leading-tight text-[#102441] sm:text-5xl">
@@ -81,9 +81,9 @@ export const FeaturedSermonSection: React.FC<FeaturedSermonSectionProps> = ({
               href={CHURCH_CONFIG.social.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#ed1234] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#cf0d2a]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#c80e2c] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#a50b24]"
             >
-              <span className="flex h-5 w-7 items-center justify-center rounded bg-white text-[#ed1234]" aria-hidden="true">
+              <span className="flex h-5 w-7 items-center justify-center rounded bg-white text-[#c80e2c]" aria-hidden="true">
                 <Play className="ml-0.5 h-3 w-3 fill-current" />
               </span>
               Watch on YouTube

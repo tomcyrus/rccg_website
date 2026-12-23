@@ -1,0 +1,36 @@
+{
+  "name": "RCCG Kingdom First Assembly",
+  "description": "Official website of RCCG Kingdom First Assembly, a parish of The Redeemed Christian Church of God in Roselle, New Jersey.",
+  "url": "https://www.rccgkfa.org/",
+  "contact": {
+    "email": "rccgkfa@gmail.com",
+    "telephone": "+18622055958"
+  },
+  "resources": [
+    {
+      "name": "Sitemap",
+      "type": "sitemap",
+      "url": "https://www.rccgkfa.org/sitemap.xml"
+    },
+    {
+      "name": "LLMs Summary",
+      "type": "llms-txt",
+      "url": "https://www.rccgkfa.org/llms.txt"
+    },
+    {
+      "name": "YouTube Channel",
+      "type": "video-channel",
+      "url": "https://www.youtube.com/@RCCGKFA"
+    }
+  ],
+  "pages": [
+    { "name": "Home", "url": "https://www.rccgkfa.org/" },
+    { "name": "About Us", "url": "https://www.rccgkfa.org/about" },
+    { "name": "Visit & Connect", "url": "https://www.rccgkfa.org/connect" },
+    { "name": "Contact Us", "url": "https://www.rccgkfa.org/contact" },
+    { "name": "Sermons & Video Library", "url": "https://www.rccgkfa.org/sermons" },
+    { "name": "Events & Calendar", "url": "https://www.rccgkfa.org/events" },
+    { "name": "E-Books & Spiritual Library", "url": "https://www.rccgkfa.org/ebooks" },
+    { "name": "Church Life & Photo Gallery", "url": "https://www.rccgkfa.org/gallery" }
+  ]
+}

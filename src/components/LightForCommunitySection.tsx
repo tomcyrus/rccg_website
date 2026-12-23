@@ -25,7 +25,7 @@ export const LightForCommunitySection: React.FC<LightForCommunitySectionProps> =
 
         <div className="flex items-center px-5 py-10 sm:px-10 lg:px-14">
           <div className="max-w-xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#d39b16]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#8c6200]">
               A Light for Our Community
             </p>
             <h2 className="mt-1 [font-family:Georgia,serif] text-3xl font-black leading-tight text-[#102441] sm:text-4xl">

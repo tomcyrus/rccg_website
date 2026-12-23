@@ -92,7 +92,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="mt-5 flex flex-col gap-3 xs:flex-row">
               <button
                 onClick={onOpenPlanVisit}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#ed1234] px-5 py-3 text-xs font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#cf0d2a] sm:px-6 sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#c80e2c] px-5 py-3 text-xs font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#a50b24] sm:px-6 sm:text-sm"
               >
                 <MapPin className="h-4 w-4 fill-white" />
                 <span>Plan Your Visit</span>
@@ -119,12 +119,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onClick={handleScheduleClick}
             className="group flex items-center gap-4 border-b border-[#e8dfc9] px-5 py-5 text-left transition hover:bg-red-50 md:border-b-0 lg:px-7"
           >
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#ed1234] text-white shadow-md">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#c80e2c] text-white shadow-md">
               <CalendarDays className="h-7 w-7" />
             </span>
             <span>
               <span className="block text-[11px] font-extrabold uppercase leading-tight text-[#14263a]">{CHURCH_CONFIG.services.sunday.name}</span>
-              <span className="mt-1 block text-lg font-black leading-none text-[#ed1234]">{CHURCH_CONFIG.services.sunday.displayTime}</span>
+              <span className="mt-1 block text-lg font-black leading-none text-[#c80e2c]">{CHURCH_CONFIG.services.sunday.displayTime}</span>
             </span>
           </button>
 
@@ -132,12 +132,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             onClick={handleScheduleClick}
             className="group flex items-center gap-4 border-b border-[#e8dfc9] px-5 py-5 text-left transition hover:bg-emerald-50 md:border-b-0 lg:px-7"
           >
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#07966b] text-white shadow-md">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#056f4d] text-white shadow-md">
               <BookOpen className="h-7 w-7" />
             </span>
             <span>
               <span className="block text-[11px] font-extrabold uppercase leading-tight text-[#14263a]">{CHURCH_CONFIG.services.wednesday.name}</span>
-              <span className="mt-1 block text-lg font-black leading-none text-[#07885f]">{CHURCH_CONFIG.services.wednesday.displayTime}</span>
+              <span className="mt-1 block text-lg font-black leading-none text-[#056f4d]">{CHURCH_CONFIG.services.wednesday.displayTime}</span>
             </span>
           </button>
 
