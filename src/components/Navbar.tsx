@@ -11,6 +11,7 @@ import {
   MapPin
 } from 'lucide-react';
 import { ChurchBrandLogo } from './ChurchBrandLogo';
+import { CHURCH_CONFIG } from '../config/church';
 import { usePublicContent } from '../hooks/usePublicContent';
 import { AnnouncementBanner } from '../types';
 
@@ -178,8 +179,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Mobile Hamburger Toggle Button (lg:hidden) */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 xs:p-2 rounded-xl text-slate-700 hover:text-[#007450] hover:bg-emerald-50 transition-colors cursor-pointer shrink-0 focus:outline-none"
+              className="lg:hidden p-1.5 xs:p-2 rounded-xl text-slate-700 hover:text-[#007450] hover:bg-emerald-50 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007450]"
               aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -210,6 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
                 className="p-2 text-slate-400 hover:text-slate-600 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
@@ -362,9 +365,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
 
                 {/* Quick Contact Footer in Menu */}
-                <div className="pt-2 text-center text-[10px] text-slate-400 border-t border-slate-100">
-                  <div>121 E 2nd Ave, Roselle, NJ 07203</div>
-                  <div className="text-slate-500 font-medium mt-0.5">Sunday Service: 9:00 AM – 11:30 AM &middot; (862) 205-5958</div>
+                <div className="pt-2 text-center text-[11px] text-slate-600 border-t border-slate-100">
+                  <div>{CHURCH_CONFIG.location.fullAddress}</div>
+                  <div className="text-slate-700 font-medium mt-0.5">
+                    Sunday Service: {CHURCH_CONFIG.services.sunday.displayTime} &middot;{' '}
+                    <a href={CHURCH_CONFIG.phone.href} className="underline hover:text-[#007450]">
+                      {CHURCH_CONFIG.phone.display}
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

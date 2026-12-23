@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, BookOpen, CalendarDays, MapPin, Play } from 'lucide-react';
 import { PageTab } from '../types';
+import { CHURCH_CONFIG } from '../config/church';
 import heroImg from '../assets/images/reference/reference_hero_worship.jpg';
 
 interface HeroSectionProps {
@@ -25,7 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const handleLocationClick = () => {
     window.open(
-      'https://www.google.com/maps/search/?api=1&query=Sphinx+Banquet+Center+121+E+2nd+Ave+Roselle+NJ+07203',
+      CHURCH_CONFIG.location.mapsUrl,
       '_blank',
       'noopener,noreferrer',
     );
@@ -48,6 +49,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <img
             src={heroImg}
             alt="Joyful worshippers praising together at Kingdom First Assembly"
+            width={394}
+            height={356}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
             className="h-full w-full object-cover object-[34%_center] saturate-[0.98] lg:ml-auto lg:w-auto lg:max-w-none lg:object-contain lg:object-right lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_100%)] lg:[mask-image:linear-gradient(to_right,transparent_0%,black_14%,black_100%)]"
           />
           <div className="absolute inset-0 bg-[#006047]/10 mix-blend-color" />
@@ -117,8 +123,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <CalendarDays className="h-7 w-7" />
             </span>
             <span>
-              <span className="block text-[11px] font-extrabold uppercase leading-tight text-[#14263a]">Sunday Worship Service</span>
-              <span className="mt-1 block text-lg font-black leading-none text-[#ed1234]">9:00 AM – 11:30 AM</span>
+              <span className="block text-[11px] font-extrabold uppercase leading-tight text-[#14263a]">{CHURCH_CONFIG.services.sunday.name}</span>
+              <span className="mt-1 block text-lg font-black leading-none text-[#ed1234]">{CHURCH_CONFIG.services.sunday.displayTime}</span>
             </span>
           </button>
 
@@ -130,8 +136,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <BookOpen className="h-7 w-7" />
             </span>
             <span>
-              <span className="block text-[11px] font-extrabold uppercase leading-tight text-[#14263a]">Wednesday Bible Study</span>
-              <span className="mt-1 block text-lg font-black leading-none text-[#07885f]">7:00 PM – 8:30 PM</span>
+              <span className="block text-[11px] font-extrabold uppercase leading-tight text-[#14263a]">{CHURCH_CONFIG.services.wednesday.name}</span>
+              <span className="mt-1 block text-lg font-black leading-none text-[#07885f]">{CHURCH_CONFIG.services.wednesday.displayTime}</span>
             </span>
           </button>
 
@@ -143,9 +149,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <MapPin className="h-8 w-8 fill-white" />
             </span>
             <span>
-              <span className="block text-[9px] font-extrabold uppercase tracking-wide text-[#263449]">Temporary Worship Location</span>
-              <span className="block text-base font-black leading-tight text-[#14263a]">Sphinx Banquet Center</span>
-              <span className="block text-xs leading-snug text-[#263449]">121 E 2nd Ave<br />Roselle, NJ 07203</span>
+              <span className="block text-[10px] font-extrabold uppercase tracking-wide text-[#263449]">{CHURCH_CONFIG.location.label}</span>
+              <span className="block text-base font-black leading-tight text-[#14263a]">{CHURCH_CONFIG.location.venueName}</span>
+              <span className="block text-xs leading-snug text-[#263449]">{CHURCH_CONFIG.location.streetAddress}<br />{CHURCH_CONFIG.location.cityStateZip}</span>
             </span>
           </button>
         </div>

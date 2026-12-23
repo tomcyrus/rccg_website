@@ -2,6 +2,7 @@ import React from 'react';
 import { Facebook, Globe2, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { PageTab } from '../types';
 import { ChurchBrandLogo } from './ChurchBrandLogo';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface FooterProps {
   onSelectTab: (tab: PageTab) => void;
@@ -21,62 +22,64 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
           </div>
 
           <div className="flex items-start gap-3 md:col-span-3 md:px-6">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 fill-white text-white" />
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 fill-white text-white" aria-hidden="true" />
             <div className="text-xs leading-relaxed text-emerald-50">
-              <strong className="block text-white">Sphinx Banquet Center</strong>
-              121 E 2nd Ave, Roselle, NJ 07203
-              <span className="block text-[10px] text-emerald-100/80">Temporary Worship Location</span>
+              <strong className="block text-white">{CHURCH_CONFIG.location.venueName}</strong>
+              {CHURCH_CONFIG.location.fullAddress}
+              <span className="block text-[10px] text-emerald-100">{CHURCH_CONFIG.location.label}</span>
             </div>
           </div>
 
           <div className="space-y-2 text-xs text-emerald-50 md:col-span-3 md:px-6">
-            <a href="tel:8622055958" className="flex items-center gap-2 hover:text-[#efb21c]">
-              <Phone className="h-4 w-4 fill-white" />
-              (862) 205-5958
+            <a href={CHURCH_CONFIG.phone.href} className="flex items-center gap-2 hover:text-[#efb21c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb21c]">
+              <Phone className="h-4 w-4 fill-white" aria-hidden="true" />
+              {CHURCH_CONFIG.phone.display}
             </a>
-            <a href="mailto:rccgkfa@gmail.com" className="flex items-center gap-2 hover:text-[#efb21c]">
-              <Mail className="h-4 w-4 fill-white" />
-              rccgkfa@gmail.com
+            <a href={CHURCH_CONFIG.email.href} className="flex items-center gap-2 hover:text-[#efb21c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb21c]">
+              <Mail className="h-4 w-4 fill-white" aria-hidden="true" />
+              {CHURCH_CONFIG.email.address}
             </a>
-            <a href="https://www.rccgkfa.org" className="flex items-center gap-2 hover:text-[#efb21c]">
-              <Globe2 className="h-4 w-4" />
-              www.rccgkfa.org
+            <a href={CHURCH_CONFIG.siteUrl} className="flex items-center gap-2 hover:text-[#efb21c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb21c]">
+              <Globe2 className="h-4 w-4" aria-hidden="true" />
+              {CHURCH_CONFIG.preferredDomain}
             </a>
           </div>
 
           <div className="flex items-center gap-3 md:col-span-2 md:justify-end md:pl-6">
             <a
-              href="https://www.youtube.com/@RCCGKFA"
+              href={CHURCH_CONFIG.social.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#006446] transition hover:bg-[#efb21c]"
+              aria-label="RCCG Kingdom First Assembly on YouTube"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#006446] transition hover:bg-[#efb21c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb21c]"
             >
-              <Youtube className="h-5 w-5 fill-current" />
+              <Youtube className="h-5 w-5 fill-current" aria-hidden="true" />
             </a>
-            <span aria-label="Facebook" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#006446]">
+            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-[#006446]" title="Facebook coming soon">
               <Facebook className="h-5 w-5 fill-current" />
             </span>
-            <span aria-label="Instagram" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#006446]">
+            <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-[#006446]" title="Instagram coming soon">
               <Instagram className="h-5 w-5" />
             </span>
           </div>
         </div>
 
-        <div className="mt-7 border-t border-white/25 pt-4 text-center text-[10px] text-emerald-100/80">
-          <span
+        <div className="mt-7 border-t border-white/25 pt-4 text-center text-[11px] text-emerald-50">
+          <button
+            type="button"
             onClick={() => {
               onSelectTab('admin');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="cursor-default select-none"
+            className="cursor-default select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#efb21c]"
+            aria-label="Church administration"
             title="RCCG KFA"
           >
             ©
-          </span>{' '}
-          {new Date().getFullYear()} RCCG Kingdom First Assembly. All Rights Reserved.
-          <span className="mx-3">|</span>
-          Putting God&apos;s Kingdom First. Becoming Like Christ Everywhere.
+          </button>{' '}
+          {new Date().getFullYear()} {CHURCH_CONFIG.name}. All Rights Reserved.
+          <span className="mx-3" aria-hidden="true">|</span>
+          {CHURCH_CONFIG.tagline}
         </div>
       </div>
     </footer>

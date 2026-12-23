@@ -4,6 +4,7 @@ import { PageHero } from '../components/PageHero';
 import type { InquiryFormData } from '../types';
 import { addLiveVisitorInquiry } from '../utils/adminStore';
 import { errorMessage } from '../utils/api';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface ContactPageProps {
   onOpenPlanVisit: () => void;
@@ -57,12 +58,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenPlanVisit }) => 
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#007450] text-white">
               <MapPin className="h-5 w-5" />
             </div>
-            <h2 className="mt-4 [font-family:Georgia,serif] text-2xl font-bold text-[#12372c]">Temporary Worship Site</h2>
+            <h2 className="mt-4 [font-family:Georgia,serif] text-2xl font-bold text-[#12372c]">{CHURCH_CONFIG.location.label}</h2>
             <p className="mt-2 text-sm leading-relaxed text-stone-600">
-              Sphinx Banquet Center<br />121 E 2nd Ave<br />Roselle, NJ 07203
+              {CHURCH_CONFIG.location.venueName}<br />{CHURCH_CONFIG.location.streetAddress}<br />{CHURCH_CONFIG.location.cityStateZip}
             </p>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=121%20E%202nd%20Ave%2C%20Roselle%2C%20NJ%2007203"
+              href={CHURCH_CONFIG.location.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex text-sm font-bold text-[#007450] hover:text-[#005c40]"
@@ -72,15 +73,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onOpenPlanVisit }) => 
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <a href="tel:8622055958" className="rounded-2xl border border-[#ded6c5] bg-white p-5 shadow-sm transition hover:border-[#007450]">
-              <Phone className="h-5 w-5 text-[#ed1234]" />
+            <a href={CHURCH_CONFIG.phone.href} className="rounded-2xl border border-[#ded6c5] bg-white p-5 shadow-sm transition hover:border-[#007450]">
+              <Phone className="h-5 w-5 text-[#ed1234]" aria-hidden="true" />
               <p className="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-[#b8800b]">Call the Church</p>
-              <p className="mt-1 font-bold text-[#12372c]">(862) 205-5958</p>
+              <p className="mt-1 font-bold text-[#12372c]">{CHURCH_CONFIG.phone.display}</p>
             </a>
-            <a href="mailto:rccgkfa@gmail.com" className="rounded-2xl border border-[#ded6c5] bg-white p-5 shadow-sm transition hover:border-[#007450]">
-              <Mail className="h-5 w-5 text-[#007450]" />
+            <a href={CHURCH_CONFIG.email.href} className="rounded-2xl border border-[#ded6c5] bg-white p-5 shadow-sm transition hover:border-[#007450]">
+              <Mail className="h-5 w-5 text-[#007450]" aria-hidden="true" />
               <p className="mt-3 text-xs font-bold uppercase tracking-[0.16em] text-[#b8800b]">Email Us</p>
-              <p className="mt-1 break-all font-bold text-[#12372c]">rccgkfa@gmail.com</p>
+              <p className="mt-1 break-all font-bold text-[#12372c]">{CHURCH_CONFIG.email.address}</p>
             </a>
           </div>
         </div>

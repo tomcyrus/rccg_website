@@ -51,6 +51,12 @@
   background: #94A3B8;
 }
 
+/* Keyboard focus visibility */
+:focus-visible {
+  outline: 2px solid #007450;
+  outline-offset: 2px;
+}
+
 /* Kingdom First Assembly navigation accent */
 .nav-link-active {
   color: #007450;

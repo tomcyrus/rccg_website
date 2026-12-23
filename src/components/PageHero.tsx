@@ -19,6 +19,11 @@ export const PageHero: React.FC<PageHeroProps> = ({
       src={referenceHeroImg}
       alt=""
       aria-hidden="true"
+      width={394}
+      height={356}
+      loading="eager"
+      decoding="async"
+      fetchPriority="high"
       className="absolute inset-0 h-full w-full object-cover object-center opacity-35 lg:object-[72%_45%]"
     />
     <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,61,47,1)_0%,rgba(0,75,56,.96)_43%,rgba(0,75,56,.62)_72%,rgba(0,48,37,.4)_100%)]" />

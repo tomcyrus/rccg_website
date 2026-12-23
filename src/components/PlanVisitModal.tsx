@@ -3,6 +3,7 @@ import { errorMessage } from '../utils/api';
 import React, { useState } from 'react';
 import { X, MapPin, Clock, Phone, Check, ExternalLink, Calendar, Heart, Sparkles, UserCheck } from 'lucide-react';
 import { downloadServiceIcs, getGoogleCalendarUrl } from '../utils/calendar';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface PlanVisitModalProps {
   isOpen: boolean;
@@ -28,8 +29,8 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({ isOpen, onClose 
 
   if (!isOpen) return null;
 
-  const address = '121 E 2nd Ave, Roselle, NJ 07203';
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const address = CHURCH_CONFIG.location.fullAddress;
+  const mapsUrl = CHURCH_CONFIG.location.mapsUrl;
 
   const handleCopyAddress = () => {
     navigator.clipboard.writeText(address);
@@ -124,7 +125,7 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({ isOpen, onClose 
                   Service Schedule
                 </span>
                 <span className="text-base font-bold text-[#0A192F]">
-                  Sundays: 9:00 AM – 11:30 AM
+                  Sundays: {CHURCH_CONFIG.services.sunday.displayTime}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -187,8 +188,13 @@ export const PlanVisitModal: React.FC<PlanVisitModalProps> = ({ isOpen, onClose 
         {/* Footer actions */}
         <div className="bg-stone-50 px-6 py-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-stone-600">
-            <Phone className="w-3.5 h-3.5 text-emerald-700" />
-            <span>Questions? Call us at <strong>(862) 205-5958</strong></span>
+            <Phone className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+            <span>
+              Questions? Call us at{' '}
+              <a href={CHURCH_CONFIG.phone.href} className="font-bold text-emerald-800 hover:underline">
+                {CHURCH_CONFIG.phone.display}
+              </a>
+            </span>
           </div>
 
           <button

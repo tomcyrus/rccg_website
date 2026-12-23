@@ -1,6 +1,7 @@
 # Robots.txt for RCCG Kingdom First Assembly
 User-agent: *
 Allow: /
+Disallow: /admin
 
 # Canonical Sitemap
-Sitemap: https://rccgkingdomfirst.org/sitemap.xml
+Sitemap: https://www.rccgkfa.org/sitemap.xml

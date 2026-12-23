@@ -15,6 +15,10 @@ export const LightForCommunitySection: React.FC<LightForCommunitySectionProps> =
           <img
             src={roselleImg}
             alt="Roselle, New Jersey community"
+            width={448}
+            height={194}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         </div>

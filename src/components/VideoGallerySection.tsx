@@ -178,6 +178,9 @@ export const VideoGallerySection: React.FC = () => {
                   <img
                     src={getYouTubeThumbnailUrl(featuredVideo.youtubeId, 'hq')}
                     alt={featuredVideo.title}
+                    width={480}
+                    height={360}
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
@@ -260,8 +263,11 @@ export const VideoGallerySection: React.FC = () => {
                   <img
                     src={getYouTubeThumbnailUrl(video.youtubeId, 'hq')}
                     alt={video.title}
+                    width={480}
+                    height={360}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
+                    decoding="async"
                   />
                   
                   {/* Subtle Gradient Overlay */}

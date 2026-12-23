@@ -5,6 +5,7 @@ import { Mail, Phone, MapPin, Tv, Clock, Send, CheckCircle2, UserCheck, HeartHan
 import { downloadServiceIcs, getGoogleCalendarUrl } from '../utils/calendar';
 import { addLiveVisitorInquiry } from '../utils/adminStore';
 import { PageHero } from '../components/PageHero';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface GetConnectedPageProps {
   onOpenPlanVisit: () => void;
@@ -28,8 +29,8 @@ export const GetConnectedPage: React.FC<GetConnectedPageProps> = ({
   const [submitted, setSubmitted] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
 
-  const address = '121 E 2nd Ave, Roselle, NJ 07203';
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const address = CHURCH_CONFIG.location.fullAddress;
+  const mapsUrl = CHURCH_CONFIG.location.mapsUrl;
 
   const handleCopyAddress = () => {
     navigator.clipboard.writeText(address);
@@ -229,7 +230,7 @@ export const GetConnectedPage: React.FC<GetConnectedPageProps> = ({
                       SUNDAY WORSHIP CELEBRATION
                     </span>
                     <div className="text-base font-bold text-[#12372c] mt-0.5">
-                      Every Sunday: 9:00 AM – 11:30 AM
+                      Every Sunday: {CHURCH_CONFIG.services.sunday.displayTime}
                     </div>
                     <div className="flex items-center gap-2 mt-1.5">
                       <button
@@ -255,7 +256,7 @@ export const GetConnectedPage: React.FC<GetConnectedPageProps> = ({
                       MIDWEEK DIGGING DEEP &amp; FAITH CLINIC
                     </span>
                     <div className="text-base font-bold text-[#12372c] mt-0.5">
-                      Every Wednesday, 7:00 PM – 8:30 PM
+                      Every Wednesday, {CHURCH_CONFIG.services.wednesday.displayTime}
                     </div>
                     <p className="text-stone-500 text-[11px] mt-0.5">In-depth Bible study and personal prayer</p>
                   </div>
@@ -300,29 +301,29 @@ export const GetConnectedPage: React.FC<GetConnectedPageProps> = ({
 
                 <div className="space-y-3 text-xs pt-1">
                   <a
-                    href="mailto:rccgkfa@gmail.com"
+                    href={CHURCH_CONFIG.email.href}
                     className="flex items-center gap-3 text-slate-200 hover:text-amber-300 font-medium transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span>rccgkfa@gmail.com</span>
+                    <Mail className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+                    <span>{CHURCH_CONFIG.email.address}</span>
                   </a>
 
                   <a
-                    href="tel:8622055958"
+                    href={CHURCH_CONFIG.phone.href}
                     className="flex items-center gap-3 text-slate-200 hover:text-amber-300 font-medium transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span>(862) 205-5958</span>
+                    <Phone className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+                    <span>{CHURCH_CONFIG.phone.display}</span>
                   </a>
 
                   <a
-                    href="https://www.youtube.com/@RCCGKFA"
+                    href={CHURCH_CONFIG.social.youtubeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-slate-200 hover:text-amber-300 font-medium transition-colors"
                   >
-                    <Tv className="w-4 h-4 text-red-400 shrink-0" />
-                    <span>YouTube: @RCCGKFA</span>
+                    <Tv className="w-4 h-4 text-red-400 shrink-0" aria-hidden="true" />
+                    <span>YouTube: {CHURCH_CONFIG.social.youtubeHandle}</span>
                   </a>
                 </div>
               </div>

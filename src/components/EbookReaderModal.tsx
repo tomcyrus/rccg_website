@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { EbookItem } from '../types';
+import { CHURCH_CONFIG } from '../config/church';
 import { 
   X, 
   Download, 
@@ -92,10 +93,11 @@ PRAYER OF DEDICATION:
 "${ebook.sampleChapter.prayerOfDedication}"
 
 ========================================================
-RCCG Kingdom First Assembly
-121 E 2nd Ave, Roselle, NJ 07203
-Sunday Worship: 9:00 AM | Midweek Bible Study: 7:00 PM
-YouTube: https://www.youtube.com/@RCCGKFA
+${CHURCH_CONFIG.name}
+${CHURCH_CONFIG.location.fullAddress}
+Sunday Worship: ${CHURCH_CONFIG.services.sunday.displayTime} | Midweek Bible Study: ${CHURCH_CONFIG.services.wednesday.displayTime}
+Phone: ${CHURCH_CONFIG.phone.display} | Email: ${CHURCH_CONFIG.email.address}
+YouTube: ${CHURCH_CONFIG.social.youtubeUrl}
 ========================================================`;
 
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });

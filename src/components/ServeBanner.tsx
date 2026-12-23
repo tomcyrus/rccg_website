@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { PageTab } from '../types';
 import { Heart, Copy, Check, ShieldCheck, ExternalLink } from 'lucide-react';
 import givingBannerImg from '../assets/images/giving_worship_banner_1792160660993.jpg';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface ServeBannerProps {
   onOpenPlanVisit: () => void;
@@ -14,7 +15,7 @@ export const ServeBanner: React.FC<ServeBannerProps> = ({
 }) => {
   const [giveModalOpen, setGiveModalOpen] = useState(false);
   const [copiedZelle, setCopiedZelle] = useState(false);
-  const zelleEmail = 'rccgkfa@gmail.com';
+  const zelleEmail = CHURCH_CONFIG.email.address;
 
   const handleCopyZelle = () => {
     navigator.clipboard.writeText(zelleEmail);
@@ -30,6 +31,10 @@ export const ServeBanner: React.FC<ServeBannerProps> = ({
           <img
             src={givingBannerImg}
             alt="Congregation with hands lifted in worship and giving"
+            width={1000}
+            height={558}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center brightness-60 contrast-115"
           />
           {/* Deep Royal Blue gradient overlays */}
@@ -124,7 +129,7 @@ export const ServeBanner: React.FC<ServeBannerProps> = ({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Method 2: In-Person / Checks</div>
                 <div className="text-xs text-slate-600 leading-relaxed">
-                  Giving envelopes available during Sunday Worship (9:00 AM &amp; 11:00 AM) or mail checks payable to <strong>RCCG Kingdom First Assembly</strong> at 121 E 2nd Ave, Roselle, NJ 07203.
+                  Giving envelopes available during Sunday Worship ({CHURCH_CONFIG.services.sunday.displayTime}) or mail checks payable to <strong>{CHURCH_CONFIG.name}</strong> at {CHURCH_CONFIG.location.fullAddress}.
                 </div>
               </div>
             </div>

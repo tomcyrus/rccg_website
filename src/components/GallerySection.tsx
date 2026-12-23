@@ -8,6 +8,7 @@ import prayerImg from '../assets/images/gallery_prayer_communion_1791982293295.j
 import sanctuaryImg from '../assets/images/hero_church_sanctuary_1791981782802.jpg';
 import fellowshipImg from '../assets/images/fellowship_community_1791981784483.jpg';
 import { PageHero } from './PageHero';
+import { CHURCH_CONFIG } from '../config/church';
 
 export interface GalleryItem {
   id: string;
@@ -29,7 +30,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     imageSrc: worshipImg,
     caption: 'Lifting holy hands in genuine adoration as one family before the throne of grace.',
     scripture: 'Psalm 100:2 — "Worship the Lord with gladness; come before Him with joyful songs."',
-    dateOrMoment: 'SUNDAY 9:00 AM',
+    dateOrMoment: 'SUNDAY 9:00 AM – 11:30 AM',
   },
   {
     id: 'outreach-1',
@@ -160,8 +161,11 @@ export const GallerySection: React.FC = () => {
                 <img
                   src={item.imageSrc}
                   alt={item.title}
+                  width={1000}
+                  height={746}
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Hover Action Overlay */}
@@ -207,12 +211,12 @@ export const GallerySection: React.FC = () => {
               Come Experience It in Person
             </h4>
             <p className="text-xs sm:text-sm text-slate-300 font-sans">
-              Join us this Sunday at 9:00 AM at 121 E 2nd Ave, Roselle, NJ. There is always a seat reserved for you.
+              Join us this Sunday ({CHURCH_CONFIG.services.sunday.displayTime}) at {CHURCH_CONFIG.location.fullAddress}. There is always a seat reserved for you.
             </p>
           </div>
 
           <a
-            href="https://www.youtube.com/@RCCGKFA"
+            href={CHURCH_CONFIG.social.youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition-colors shrink-0 whitespace-nowrap text-center shadow-md flex items-center justify-center"
@@ -226,6 +230,9 @@ export const GallerySection: React.FC = () => {
       {lightboxIndex !== null && filteredItems[lightboxIndex] && (
         <div
           onClick={handleCloseLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={filteredItems[lightboxIndex].title}
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200"
         >
           <button

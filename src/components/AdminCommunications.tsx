@@ -30,6 +30,8 @@ interface AdminCommunicationsProps {
   onSend: (payload: MemberEmailRequest) => Promise<EmailCampaignRecord | null>;
 }
 
+import { CHURCH_CONFIG } from '../config/church';
+
 const TEMPLATE_DEFAULTS: Record<MemberEmailTemplate, Pick<MemberEmailRequest, 'subject' | 'preheader' | 'heading' | 'message' | 'actionLabel' | 'actionUrl'>> = {
   sermon: {
     subject: 'Watch This Week’s Sermon | RCCG Kingdom First Assembly',
@@ -37,7 +39,7 @@ const TEMPLATE_DEFAULTS: Record<MemberEmailTemplate, Pick<MemberEmailRequest, 's
     heading: 'A New Sermon Is Ready to Watch',
     message: 'Dear church family,\n\nJoin us as we receive God’s Word through this week’s sermon. We pray the message strengthens your faith and helps you put God’s Kingdom first in every area of life.',
     actionLabel: 'Watch the Sermon',
-    actionUrl: 'https://www.rccgkfa.org/sermons',
+    actionUrl: `${CHURCH_CONFIG.siteUrl}/sermons`,
   },
   event: {
     subject: 'Upcoming Church Event | RCCG Kingdom First Assembly',
@@ -45,7 +47,7 @@ const TEMPLATE_DEFAULTS: Record<MemberEmailTemplate, Pick<MemberEmailRequest, 's
     heading: 'You’re Invited to Our Upcoming Event',
     message: 'Dear church family,\n\nWe would love for you and your family to join us for this upcoming church event. Please review the details and invite someone to come with you.',
     actionLabel: 'View Event Details',
-    actionUrl: 'https://www.rccgkfa.org/events',
+    actionUrl: `${CHURCH_CONFIG.siteUrl}/events`,
   },
   service: {
     subject: 'Church Service Reminder | RCCG Kingdom First Assembly',
@@ -53,7 +55,7 @@ const TEMPLATE_DEFAULTS: Record<MemberEmailTemplate, Pick<MemberEmailRequest, 's
     heading: 'Join Us for Worship',
     message: 'Dear church family,\n\nThis is a warm reminder to join us for worship, prayer, fellowship, and the Word of God. Come expectant and bring a friend or family member.',
     actionLabel: 'Plan Your Visit',
-    actionUrl: 'https://www.rccgkfa.org/connect',
+    actionUrl: `${CHURCH_CONFIG.siteUrl}/connect`,
   },
   general: {
     subject: 'Church Family Update | RCCG Kingdom First Assembly',
@@ -61,7 +63,7 @@ const TEMPLATE_DEFAULTS: Record<MemberEmailTemplate, Pick<MemberEmailRequest, 's
     heading: 'Church Family Update',
     message: 'Dear church family,\n\nWe are grateful to share this update with you. Thank you for staying connected and serving faithfully as we put God’s Kingdom first and become like Christ everywhere.',
     actionLabel: 'Visit Our Website',
-    actionUrl: 'https://www.rccgkfa.org',
+    actionUrl: CHURCH_CONFIG.siteUrl,
   },
 };
 
@@ -229,7 +231,7 @@ export const AdminCommunications: React.FC<AdminCommunicationsProps> = ({
               <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
                 <div className="border-b-4 border-amber-400 bg-[#005c42] p-5 text-white"><div className="text-sm font-extrabold">THE REDEEMED CHRISTIAN CHURCH OF GOD</div><div className="mt-1 text-xs font-bold text-amber-200">Kingdom First Assembly · Roselle, New Jersey</div></div>
                 <div className="p-6"><div className="text-[10px] font-bold uppercase tracking-[.2em] text-amber-700">Putting God&apos;s Kingdom First</div><h3 className="mt-2 font-serif text-2xl font-bold text-[#12372c]">{campaign.heading}</h3><div className="mt-4 whitespace-pre-line text-sm leading-6 text-stone-600">{campaign.message}</div>{campaign.actionLabel && campaign.actionUrl && <span className="mt-5 inline-block rounded-full bg-[#007450] px-5 py-2.5 text-xs font-bold text-white">{campaign.actionLabel}</span>}</div>
-                <div className="bg-emerald-50 p-5 text-[10px] leading-5 text-stone-500">RCCG Kingdom First Assembly<br />121 E 2nd Ave, Roselle, NJ 07203<br />rccgkfa@gmail.com</div>
+                <div className="bg-emerald-50 p-5 text-[10px] leading-5 text-stone-500">{CHURCH_CONFIG.name}<br />{CHURCH_CONFIG.location.fullAddress}<br />{CHURCH_CONFIG.email.address}</div>
               </div>
             </div>
           </div>

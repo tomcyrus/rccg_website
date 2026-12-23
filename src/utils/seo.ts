@@ -1,4 +1,5 @@
 import { PageTab } from '../types';
+import { CHURCH_CONFIG } from '../config/church';
 
 export interface PageSeoConfig {
   title: string;
@@ -6,12 +7,16 @@ export interface PageSeoConfig {
   keywords: string;
   canonicalPath: string;
   breadcrumbName: string;
+  robots?: string;
 }
+
+const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const OG_IMAGE_URL = `${CHURCH_CONFIG.siteUrl}/og-image.jpg`;
 
 export const SEO_PAGE_CONFIGS: Record<PageTab, PageSeoConfig> = {
   home: {
     title: 'RCCG Kingdom First Assembly | Church in Roselle, NJ',
-    description: "RCCG Kingdom First Assembly is a Christ-centered, Kingdom-minded church family in Roselle, New Jersey. Putting God's Kingdom First. Becoming Like Christ Everywhere.",
+    description: CHURCH_CONFIG.description,
     keywords: 'RCCG, Kingdom First Assembly, Roselle NJ Church, The Redeemed Christian Church of God, Sunday Worship, Bible Study Roselle, Christian Church Union County',
     canonicalPath: '/',
     breadcrumbName: 'Home',
@@ -71,17 +76,19 @@ export const SEO_PAGE_CONFIGS: Record<PageTab, PageSeoConfig> = {
     keywords: 'RCCG Admin, Church Operations, Roselle NJ Ministry Management',
     canonicalPath: '/admin',
     breadcrumbName: 'Admin Console',
+    robots: 'noindex, nofollow',
   },
 };
 
 /**
- * Updates dynamic meta tags and structured breadcrumb data based on the current active tab
+ * Updates dynamic meta tags, canonical link, and structured breadcrumb data
+ * using the preferred canonical domain (https://www.rccgkfa.org).
  */
 export function updatePageSeo(tab: PageTab) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const config = SEO_PAGE_CONFIGS[tab] || SEO_PAGE_CONFIGS.home;
-  const baseUrl = window.location.origin;
+  const baseUrl = CHURCH_CONFIG.siteUrl;
   const canonicalUrl = `${baseUrl}${config.canonicalPath}`;
 
   // 1. Update Document Title
@@ -101,15 +108,19 @@ export function updatePageSeo(tab: PageTab) {
   // Standard Meta Tags
   setMetaTag('name', 'description', config.description);
   setMetaTag('name', 'keywords', config.keywords);
+  setMetaTag('name', 'robots', config.robots ?? DEFAULT_ROBOTS);
 
   // Open Graph
   setMetaTag('property', 'og:title', config.title);
   setMetaTag('property', 'og:description', config.description);
   setMetaTag('property', 'og:url', canonicalUrl);
+  setMetaTag('property', 'og:image', OG_IMAGE_URL);
 
   // Twitter
   setMetaTag('name', 'twitter:title', config.title);
   setMetaTag('name', 'twitter:description', config.description);
+  setMetaTag('name', 'twitter:url', canonicalUrl);
+  setMetaTag('name', 'twitter:image', OG_IMAGE_URL);
 
   // Canonical Link
   let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -122,6 +133,11 @@ export function updatePageSeo(tab: PageTab) {
 
   // Dynamic BreadcrumbList JSON-LD
   let breadcrumbScript = document.getElementById('seo-dynamic-breadcrumbs') as HTMLScriptElement | null;
+  if (tab === 'admin') {
+    breadcrumbScript?.remove();
+    return;
+  }
+
   if (!breadcrumbScript) {
     breadcrumbScript = document.createElement('script');
     breadcrumbScript.id = 'seo-dynamic-breadcrumbs';

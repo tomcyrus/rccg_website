@@ -17,6 +17,7 @@ import { api, ApiError, errorMessage, contentChanged } from '../utils/api';
 import { EbookEditor, newEbook } from '../components/EbookEditor';
 import { AdminCommunications } from '../components/AdminCommunications';
 import { extractYouTubeId, getYouTubeThumbnailUrl } from '../utils/youtube';
+import { CHURCH_CONFIG } from '../config/church';
 import { 
   ShieldCheck, 
   Calendar as CalendarIcon, 
@@ -58,7 +59,7 @@ type AdminTab = 'events' | 'videos' | 'ebooks' | 'prayers' | 'inquiries' | 'comm
 export const AdminPage: React.FC<AdminPageProps> = ({ onNavigateHome, onSelectTab }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
-  const [email, setEmail] = useState('rccgkfa@gmail.com');
+  const [email, setEmail] = useState<string>(CHURCH_CONFIG.email.address);
   const [passcode, setPasscode] = useState('');
   const [authError, setAuthError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -74,7 +75,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigateHome, onSelectTa
   const [ebooks, setEbooks] = useState<EbookItem[]>([]);
   const [members, setMembers] = useState<ChurchMemberRecord[]>([]);
   const [campaigns, setCampaigns] = useState<EmailCampaignRecord[]>([]);
-  const [emailStatus, setEmailStatus] = useState<EmailDeliveryStatus>({ configured: false, fromAddress: '', adminAddress: 'rccgkfa@gmail.com' });
+  const [emailStatus, setEmailStatus] = useState<EmailDeliveryStatus>({ configured: false, fromAddress: '', adminAddress: CHURCH_CONFIG.email.address });
 
   const clearPrivateData = () => { setPrayers([]); setInquiries([]); setMembers([]); setCampaigns([]); };
   const loadData = async () => {
@@ -313,7 +314,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigateHome, onSelectTa
 
           <form onSubmit={handleLogin} className="space-y-4">
             <label className="block text-xs text-amber-300">Admin email
-              <input type="email" autoComplete="username" placeholder="rccgkfa@gmail.com" required value={email} onChange={e => setEmail(e.target.value)} className="mt-2 w-full rounded-xl bg-black/40 border border-white/20 p-3 text-white" />
+              <input type="email" autoComplete="username" placeholder={CHURCH_CONFIG.email.address} required value={email} onChange={e => setEmail(e.target.value)} className="mt-2 w-full rounded-xl bg-black/40 border border-white/20 p-3 text-white" />
             </label>
             <div className="space-y-1.5">
               <label className="block text-xs font-semibold text-amber-300 uppercase tracking-wider">
@@ -530,9 +531,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigateHome, onSelectTa
                     categoryLabel: 'Worship Service',
                     dateBadge: { month: 'SUN', day: '25', subtext: 'WEEKLY' },
                     dayOfWeek: 'Every Sunday',
-                    time: '10:00 AM – 12:30 PM EST',
+                    time: CHURCH_CONFIG.services.sunday.displayTime,
                     frequency: 'Weekly Gathering',
-                    location: '121 E 2nd Ave, Roselle, NJ',
+                    location: CHURCH_CONFIG.location.fullAddress,
                     description: '',
                     highlights: ['Family ministry available', 'Fellowship reception'],
                     coordinator: 'Pastoral Team',
@@ -1299,7 +1300,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onNavigateHome, onSelectTa
                     required
                     value={editingEvent.location}
                     onChange={(e) => setEditingEvent({ ...editingEvent, location: e.target.value })}
-                    placeholder="e.g. 121 E 2nd Ave, Roselle, NJ"
+                    placeholder={`e.g. ${CHURCH_CONFIG.location.fullAddress}`}
                     className="w-full px-3.5 py-2 rounded-xl border border-stone-300"
                   />
                 </div>

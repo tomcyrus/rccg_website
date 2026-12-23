@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Clock, MapPin, Phone, Calendar, Copy, Check, ExternalLink } from 'lucide-react';
 import { downloadServiceIcs, getGoogleCalendarUrl } from '../utils/calendar';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface JoinWorshipStripProps {
   onOpenPlanVisit: () => void;
@@ -8,7 +9,7 @@ interface JoinWorshipStripProps {
 
 export const JoinWorshipStrip: React.FC<JoinWorshipStripProps> = ({ onOpenPlanVisit }) => {
   const [copied, setCopied] = useState(false);
-  const address = '121 E 2nd Ave, Roselle, NJ 07203';
+  const address = CHURCH_CONFIG.location.fullAddress;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(address);
@@ -51,7 +52,7 @@ export const JoinWorshipStrip: React.FC<JoinWorshipStripProps> = ({ onOpenPlanVi
                 <div>
                   <div className="text-xs uppercase tracking-wider text-stone-500 font-medium">Every Sunday</div>
                   <div className="text-xl font-serif font-bold text-[#0E3326]">Sunday Worship Service</div>
-                  <div className="text-sm font-semibold text-[#A6262B]">9:00 AM</div>
+                  <div className="text-sm font-semibold text-[#A6262B]">{CHURCH_CONFIG.services.sunday.displayTime}</div>
                   <div className="flex items-center gap-2 mt-1.5 text-xs text-stone-600">
                     <button
                       onClick={() => downloadServiceIcs('sunday')}
@@ -79,7 +80,7 @@ export const JoinWorshipStrip: React.FC<JoinWorshipStripProps> = ({ onOpenPlanVi
                 <div>
                   <div className="text-xs uppercase tracking-wider text-stone-500 font-medium">Every Wednesday</div>
                   <div className="text-xl font-serif font-bold text-[#0E3326]">Bible Study</div>
-                  <div className="text-sm font-semibold text-stone-800">7:00 PM – 8:30 PM</div>
+                  <div className="text-sm font-semibold text-stone-800">{CHURCH_CONFIG.services.wednesday.displayTime}</div>
                   <p className="text-xs text-stone-500 mt-0.5">Nurturing faith, doctrine, and fellowship.</p>
                 </div>
               </div>
@@ -93,19 +94,19 @@ export const JoinWorshipStrip: React.FC<JoinWorshipStripProps> = ({ onOpenPlanVi
                 </div>
                 <div className="space-y-1">
                   <span className="text-[11px] uppercase tracking-wider font-bold text-[#A6262B] block">
-                    Temporary Worship Location
+                    {CHURCH_CONFIG.location.label}
                   </span>
                   <div className="text-lg font-serif font-bold text-stone-900 leading-tight">
-                    121 E 2nd Ave
+                    {CHURCH_CONFIG.location.streetAddress}
                   </div>
-                  <div className="text-sm text-stone-600">Roselle, NJ 07203</div>
+                  <div className="text-sm text-stone-600">{CHURCH_CONFIG.location.cityStateZip}</div>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col gap-2 pt-2">
                 <div className="flex gap-2">
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
+                    href={CHURCH_CONFIG.location.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 px-4 py-2 bg-[#0E3326] text-white hover:bg-[#154B38] text-xs font-semibold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
@@ -125,11 +126,11 @@ export const JoinWorshipStrip: React.FC<JoinWorshipStripProps> = ({ onOpenPlanVi
                 </div>
 
                 <a
-                  href="tel:8625207004"
+                  href={CHURCH_CONFIG.phone.href}
                   className="px-4 py-2 border border-stone-300 bg-white hover:bg-stone-50 text-stone-800 text-xs font-medium uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#C5A059]" />
-                  <span>Call: (862) 520-7004</span>
+                  <span>Call: {CHURCH_CONFIG.phone.display}</span>
                 </a>
               </div>
             </div>

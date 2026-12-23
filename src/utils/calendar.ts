@@ -1,26 +1,22 @@
+import { CHURCH_CONFIG } from '../config/church';
+
 /**
  * Generates an .ics calendar file download for RCCG Kingdom First Assembly services
  */
 export function downloadServiceIcs(type: 'sunday' | 'wednesday') {
   const isSunday = type === 'sunday';
-  const title = isSunday
-    ? 'Sunday Worship Service - RCCG Kingdom First Assembly'
-    : 'Midweek Bible Study - RCCG Kingdom First Assembly';
+  const service = isSunday ? CHURCH_CONFIG.services.sunday : CHURCH_CONFIG.services.wednesday;
+  const title = `${service.name} - ${CHURCH_CONFIG.name}`;
   const desc = isSunday
-    ? "Sunday Worship Service at RCCG Kingdom First Assembly. Putting God's Kingdom First. Becoming Like Christ Everywhere."
-    : 'Midweek Bible Study with RCCG Kingdom First Assembly. Growing rooted in God\'s Word and prayer.';
-  const location = '121 E 2nd Ave, Roselle, NJ 07203 (Temporary Worship Location)';
-  
+    ? `${service.name} at ${CHURCH_CONFIG.name}. ${CHURCH_CONFIG.tagline}`
+    : `${service.name} with ${CHURCH_CONFIG.name}. Growing rooted in God's Word and prayer.`;
+  const location = `${CHURCH_CONFIG.location.fullLabel} (${CHURCH_CONFIG.location.label})`;
+
   // Set next upcoming date
   const now = new Date();
   const targetDay = isSunday ? 0 : 3; // 0 = Sun, 3 = Wed
   const daysUntil = (targetDay + 7 - now.getDay()) % 7 || 7;
   const eventDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysUntil);
-  
-  const startHour = isSunday ? 9 : 19;
-  const startMinute = 0;
-  const endHour = isSunday ? 11 : 20;
-  const endMinute = isSunday ? 0 : 30;
 
   const formatDate = (d: Date, hour: number, minute: number) => {
     const year = d.getFullYear();
@@ -31,8 +27,8 @@ export function downloadServiceIcs(type: 'sunday' | 'wednesday') {
     return `${year}${month}${day}T${h}${m}00`;
   };
 
-  const dtStart = formatDate(eventDate, startHour, startMinute);
-  const dtEnd = formatDate(eventDate, endHour, endMinute);
+  const dtStart = formatDate(eventDate, service.startHour, service.startMinute);
+  const dtEnd = formatDate(eventDate, service.endHour, service.endMinute);
   const rrule = isSunday ? 'RRULE:FREQ=WEEKLY;BYDAY=SU' : 'RRULE:FREQ=WEEKLY;BYDAY=WE';
 
   const icsContent = [
@@ -45,7 +41,7 @@ export function downloadServiceIcs(type: 'sunday' | 'wednesday') {
     `DESCRIPTION:${desc}`,
     `LOCATION:${location}`,
     `DTSTART:${dtStart}`,
-    `DTEnd:${dtEnd}`,
+    `DTEND:${dtEnd}`,
     rrule,
     'STATUS:CONFIRMED',
     'END:VEVENT',
@@ -65,15 +61,12 @@ export function downloadServiceIcs(type: 'sunday' | 'wednesday') {
 
 export function getGoogleCalendarUrl(type: 'sunday' | 'wednesday'): string {
   const isSunday = type === 'sunday';
-  const text = encodeURIComponent(
-    isSunday
-      ? 'Sunday Worship Service - RCCG Kingdom First Assembly'
-      : 'Midweek Bible Study - RCCG Kingdom First Assembly'
-  );
+  const service = isSunday ? CHURCH_CONFIG.services.sunday : CHURCH_CONFIG.services.wednesday;
+  const text = encodeURIComponent(`${service.name} - ${CHURCH_CONFIG.name}`);
   const details = encodeURIComponent(
-    "RCCG Kingdom First Assembly. Putting God's Kingdom First. Becoming Like Christ Everywhere. 121 E 2nd Ave, Roselle, NJ 07203"
+    `${CHURCH_CONFIG.name}. ${CHURCH_CONFIG.tagline} ${CHURCH_CONFIG.location.fullLabel}`
   );
-  const location = encodeURIComponent('121 E 2nd Ave, Roselle, NJ 07203');
+  const location = encodeURIComponent(CHURCH_CONFIG.location.fullLabel);
   const recurrence = encodeURIComponent(isSunday ? 'RRULE:FREQ=WEEKLY;BYDAY=SU' : 'RRULE:FREQ=WEEKLY;BYDAY=WE');
 
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&details=${details}&location=${location}&recur=${recurrence}`;
@@ -96,8 +89,8 @@ export function downloadCustomEventIcs(event: {
   time: string;
   frequency?: string;
 }) {
-  const title = `${event.title} - RCCG Kingdom First Assembly`;
-  const desc = `${event.description}\n\nTime: ${event.time}\nLocation: ${event.location}\nRCCG Kingdom First Assembly · Roselle, NJ`;
+  const title = `${event.title} - ${CHURCH_CONFIG.name}`;
+  const desc = `${event.description}\n\nTime: ${event.time}\nLocation: ${event.location}\n${CHURCH_CONFIG.name} · ${CHURCH_CONFIG.location.cityState}`;
   const location = event.location;
 
   const now = new Date();
@@ -142,12 +135,11 @@ export function getCustomEventGoogleCalendarUrl(event: {
   location: string;
   time: string;
 }): string {
-  const text = encodeURIComponent(`${event.title} - RCCG Kingdom First Assembly`);
+  const text = encodeURIComponent(`${event.title} - ${CHURCH_CONFIG.name}`);
   const details = encodeURIComponent(
-    `${event.description}\n\nTime: ${event.time}\nLocation: ${event.location}\nRCCG Kingdom First Assembly · Putting God's Kingdom First`
+    `${event.description}\n\nTime: ${event.time}\nLocation: ${event.location}\n${CHURCH_CONFIG.name} · Putting God's Kingdom First`
   );
   const location = encodeURIComponent(event.location);
 
   return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&details=${details}&location=${location}`;
 }
-

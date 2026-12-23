@@ -26,6 +26,9 @@ export const ChurchBrandLogo: React.FC<ChurchBrandLogoProps> = ({
       <img
         src={referenceHeaderBrand}
         alt="The Redeemed Christian Church of God — Kingdom First Assembly, Roselle, NJ"
+        width={285}
+        height={66}
+        decoding="async"
         className={`${sizeClass} w-auto max-w-full object-contain object-left ${className}`}
       />
     );
@@ -38,6 +41,10 @@ export const ChurchBrandLogo: React.FC<ChurchBrandLogoProps> = ({
         <img
           src={rccgLogoImg}
           alt="The Redeemed Christian Church of God Emblem"
+          width={256}
+          height={256}
+          loading="lazy"
+          decoding="async"
           className="w-8 h-8 xs:w-9 xs:h-9 sm:w-11 sm:h-11 rounded-full object-cover"
         />
       </div>

@@ -26,6 +26,7 @@ import { ContentStatus } from './ContentStatus';
 import { addLiveVisitorInquiry } from '../utils/adminStore';
 import { errorMessage } from '../utils/api';
 import { PageHero } from './PageHero';
+import { CHURCH_CONFIG } from '../config/church';
 
 interface ChurchCalendarSectionProps {
   onOpenPlanVisit: () => void;
@@ -97,7 +98,7 @@ export const ChurchCalendarSection: React.FC<ChurchCalendarSectionProps> = ({
 
   const handleShareEvent = (event: ChurchEvent, e: React.MouseEvent) => {
     e.stopPropagation();
-    const shareText = `${event.title} - ${event.dayOfWeek} at ${event.time} | RCCG Kingdom First Assembly, 121 E 2nd Ave, Roselle, NJ`;
+    const shareText = `${event.title} - ${event.dayOfWeek} at ${event.time} | ${CHURCH_CONFIG.name}, ${CHURCH_CONFIG.location.fullAddress}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(shareText);
       setCopiedId(event.id);
@@ -153,10 +154,10 @@ export const ChurchCalendarSection: React.FC<ChurchCalendarSectionProps> = ({
                 SUNDAY WORSHIP
               </div>
               <div className="text-base font-bold text-[#12372c] mt-0.5">
-                Every Sunday · 9:00 AM – 11:30 AM
+                Every Sunday · {CHURCH_CONFIG.services.sunday.displayTime}
               </div>
               <p className="text-xs text-stone-500 mt-1 leading-relaxed">
-                Praise, revelatory Word, and Kingdom fellowship at 121 E 2nd Ave.
+                Praise, revelatory Word, and Kingdom fellowship at {CHURCH_CONFIG.location.streetAddress}.
               </p>
             </div>
           </div>
@@ -170,7 +171,7 @@ export const ChurchCalendarSection: React.FC<ChurchCalendarSectionProps> = ({
                 DIGGING DEEP
               </div>
               <div className="text-base font-bold text-[#12372c] mt-0.5">
-                Wednesdays · 7:00 PM – 8:30 PM
+                Wednesdays · {CHURCH_CONFIG.services.wednesday.displayTime}
               </div>
               <p className="text-xs text-stone-500 mt-1 leading-relaxed">
                 Verse-by-verse digging deep into Scripture, faith clinic, and prayer.
@@ -584,7 +585,7 @@ export const ChurchCalendarSection: React.FC<ChurchCalendarSectionProps> = ({
             </button>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=121+E+2nd+Ave+Roselle+NJ+07203"
+              href={CHURCH_CONFIG.location.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 text-xs font-condensed font-bold uppercase tracking-widest text-white border border-white/20 hover:border-[#FFD2A4] hover:text-[#FFD2A4] transition-colors cursor-pointer inline-flex items-center gap-1.5"

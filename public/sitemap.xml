@@ -1,62 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rccgkingdomfirst.org/</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.rccgkfa.org/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- About Us: Mission, Vision, Beliefs -->
   <url>
-    <loc>https://rccgkingdomfirst.org/about</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rccgkfa.org/about</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- Connect, Visit, Prayer Request & Service Times -->
   <url>
-    <loc>https://rccgkingdomfirst.org/connect</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.rccgkfa.org/connect</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- Contact the church ministry team -->
   <url>
-    <loc>https://rccgkingdomfirst.org/contact</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.rccgkfa.org/contact</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- Church Life & Photo Gallery -->
   <url>
-    <loc>https://rccgkingdomfirst.org/gallery</loc>
-    <lastmod>2026-10-14</lastmod>
-    <changefreq>biweekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.rccgkfa.org/gallery</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- Sermons & Video Library -->
   <url>
-    <loc>https://rccgkingdomfirst.org/sermons</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.rccgkfa.org/sermons</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- Church Events & Calendar -->
   <url>
-    <loc>https://rccgkingdomfirst.org/events</loc>
-    <lastmod>2026-10-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://www.rccgkfa.org/events</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <!-- E-Books & Spiritual Library -->
   <url>
-    <loc>https://rccgkingdomfirst.org/ebooks</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <loc>https://www.rccgkfa.org/ebooks</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

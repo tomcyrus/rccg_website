@@ -3,6 +3,9 @@ from html import escape
 
 CHURCH_NAME = 'RCCG Kingdom First Assembly'
 CHURCH_EMAIL = 'rccgkfa@gmail.com'
+CHURCH_PHONE = '(862) 205-5958'
+CHURCH_PHONE_HREF = 'tel:+18622055958'
+CHURCH_ADDRESS = 'Sphinx Banquet Center, 121 E 2nd Ave, Roselle, NJ 07203'
 
 
 def _paragraphs(value: str) -> str:
@@ -41,8 +44,8 @@ def _layout(*, subject: str, preheader: str, heading: str, content: str, action_
           </td></tr>
           <tr><td style="background:#f1f7f4;padding:24px 34px;color:#475569;font-size:12px;line-height:1.65">
             <strong style="color:#12372c">RCCG Kingdom First Assembly</strong><br>
-            Temporary Worship Location: Sphinx Banquet Center, 121 E 2nd Ave, Roselle, NJ 07203<br>
-            (862) 205-5958 · <a href="mailto:{CHURCH_EMAIL}" style="color:#007450">{CHURCH_EMAIL}</a><br>
+            Temporary Worship Location: {CHURCH_ADDRESS}<br>
+            <a href="{CHURCH_PHONE_HREF}" style="color:#007450;text-decoration:none">{CHURCH_PHONE}</a> · <a href="mailto:{CHURCH_EMAIL}" style="color:#007450">{CHURCH_EMAIL}</a><br>
             <span style="display:inline-block;margin-top:8px">To update your church email preference, reply to this message or contact the church office.</span>
           </td></tr>
         </table>
@@ -65,7 +68,7 @@ def render_campaign(payload) -> tuple[str, str]:
     text = f'''{payload.heading}\n\n{payload.message}'''
     if payload.actionLabel and payload.actionUrl:
         text += f'\n\n{payload.actionLabel}: {payload.actionUrl}'
-    text += f'\n\n{CHURCH_NAME}\n121 E 2nd Ave, Roselle, NJ 07203\n{CHURCH_EMAIL}'
+    text += f'\n\n{CHURCH_NAME}\n{CHURCH_ADDRESS}\n{CHURCH_PHONE}\n{CHURCH_EMAIL}'
     return html, text
 
 

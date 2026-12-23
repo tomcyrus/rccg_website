@@ -17,6 +17,8 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({ onSele
       icon: Cross,
       iconBg: 'bg-[#005b44]',
       image: bibleImg,
+      width: 246,
+      height: 110,
       imageAlt: 'Open Bible in warm morning light',
     },
     {
@@ -26,6 +28,8 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({ onSele
       icon: Crown,
       iconBg: 'bg-[#efb21c]',
       image: worshipHandsImg,
+      width: 245,
+      height: 110,
       imageAlt: 'Hands raised in worship at sunrise',
     },
     {
@@ -35,6 +39,8 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({ onSele
       icon: Heart,
       iconBg: 'bg-[#ed1234]',
       image: fellowshipImg,
+      width: 248,
+      height: 110,
       imageAlt: 'Church members enjoying joyful fellowship',
     },
   ];
@@ -69,6 +75,10 @@ export const ThreePillarsSection: React.FC<ThreePillarsSectionProps> = ({ onSele
                 <img
                   src={card.image}
                   alt={card.imageAlt}
+                  width={card.width}
+                  height={card.height}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </span>
